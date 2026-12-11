@@ -1,4 +1,5 @@
 import os
+import sys
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.prebuilt import create_react_agent
@@ -23,7 +24,7 @@ async def build_agent():
     llm = ChatGoogleGenerativeAI(model=model_name, temperature=0)
     client = MultiServerMCPClient({
         "support": {
-            "command": os.getenv("PYTHON_EXECUTABLE", "python"),
+            "command": os.getenv("PYTHON_EXECUTABLE", sys.executable),
             "args": ["-m", "src.mcp_server"],
             "transport": "stdio",
         }
